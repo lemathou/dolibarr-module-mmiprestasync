@@ -105,7 +105,7 @@ protected static function __setparams()
 	$instance = static::$_instance;
 	foreach (static::PARAMETERS as $name=>$param) {
 		//var_dump(static::PARAMETERS_PREFIX.strtoupper($name), Configuration::get(static::PARAMETERS_PREFIX.strtoupper($name)));
-		$instance->setparam($name, $conf->global->{static::PARAMETERS_PREFIX.strtoupper($name)});
+		$instance->setparam($name, getDolGlobalString(static::PARAMETERS_PREFIX.strtoupper($name)));
 	}
 }
 
