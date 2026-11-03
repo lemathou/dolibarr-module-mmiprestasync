@@ -1,0 +1,64 @@
+diff --git a/htdocs/api/index.php b/htdocs/api/index.php
+index 46b63b994fe..349166a35b8 100644
+--- a/htdocs/api/index.php
++++ b/htdocs/api/index.php
+@@ -421,7 +421,7 @@ if (Luracast\Restler\Defaults::$returnResponse) {
+ 	} elseif (strpos($_SERVER['HTTP_ACCEPT_ENCODING'], 'bz') !== false && function_exists('bzcompress')) {
+ 		header('Content-Encoding: bz');
+ 		$result = bzcompress($result, 9);
+-	} elseif (strpos($_SERVER['HTTP_ACCEPT_ENCODING'], 'gzip') !== false && function_exists('gzencode')) {
++	} elseif (empty($conf->global->MMI_API_DISABLE_GZIP) && strpos($_SERVER['HTTP_ACCEPT_ENCODING'], 'gzip') !== false && function_exists('gzencode')) { // MMI Hack for nginx
+ 		header('Content-Encoding: gzip');
+ 		$result = gzencode($result, 9);
+ 	} else {
+@@ -434,50 +434,4 @@ if (Luracast\Restler\Defaults::$returnResponse) {
+ 	echo $result;
+ }
+ 
+-if (getDolGlobalInt("API_ENABLE_COUNT_CALLS") && $api->r->responseCode == 200) {
+-	$error = 0;
+-	$db->begin();
+-	$userid = DolibarrApiAccess::$user->id;
+-
+-	$sql = "SELECT up.value";
+-	$sql .= " FROM ".MAIN_DB_PREFIX."user_param as up";
+-	$sql .= " WHERE up.param = 'API_COUNT_CALL'";
+-	$sql .= " AND up.fk_user = ".((int) $userid);
+-	$sql .= " AND up.entity = ".((int) $conf->entity);
+-
+-	$result = $db->query($sql);
+-	if ($result) {
+-		$updateapi = false;
+-		$nbrows = $db->num_rows($result);
+-		if ($nbrows == 0) {
+-			$sql2 = "INSERT INTO ".MAIN_DB_PREFIX."user_param";
+-			$sql2 .= " (fk_user, entity, param, value)";
+-			$sql2 .= " VALUES (".((int) $userid).", ".((int) $conf->entity).", 'API_COUNT_CALL', 1)";
+-		} else {
+-			$updateapi = true;
+-			$sql2 = "UPDATE ".MAIN_DB_PREFIX."user_param as up";
+-			$sql2 .= " SET up.value = up.value + 1";
+-			$sql2 .= " WHERE up.param = 'API_COUNT_CALL'";
+-			$sql2 .= " AND up.fk_user = ".((int) $userid);
+-			$sql2 .= " AND up.entity = ".((int) $conf->entity);
+-		}
+-
+-		$result2 = $db->query($sql2);
+-		if (!$result2) {
+-			$modeapicall = $updateapi ? 'updating' : 'inserting';
+-			dol_syslog('Error while '.$modeapicall. ' API_COUNT_CALL for user '.$userid, LOG_ERR);
+-			$error++;
+-		}
+-	} else {
+-		dol_syslog('Error on select API_COUNT_CALL for user '.$userid, LOG_ERR);
+-		$error++;
+-	}
+-
+-	if ($error) {
+-		$db->rollback();
+-	} else {
+-		$db->commit();
+-	}
+-}
+-
+ //session_destroy();
