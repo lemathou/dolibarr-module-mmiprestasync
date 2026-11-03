@@ -24,6 +24,16 @@ There is a [Transifex project](https://transifex.com/projects/p/dolibarr-module-
 
 <!--
 
+## Prérequis cœur (fork MMI)
+
+Ce module consomme des hooks ajoutés par le fork `19.0-mmi` :
+
+- `ObjectExtraFields` (`product/fournisseurs.php`)
+- `drawInfoTable` (`core/modules/commande/doc/pdf_eratosthene.modules.php`)
+
+Sur un cœur Dolibarr upstream non patché, ces hooks ne sont pas appelés. Référence : `.mmi-pm/docs/migration/prerequis-coeur-modules.md` et `.mmi-pm/docs/migration/coeur-19.0-mmi.md`.
+
+
 ## Installation
 
 ### From the ZIP file and GUI interface
