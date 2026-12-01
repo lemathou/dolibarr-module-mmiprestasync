@@ -78,3 +78,10 @@ MyPageName = My page name
 #
 MyWidget = My widget
 MyWidgetDescription = My widget description
+
+# Onglets de la page de configuration (RM4003)
+MMIPrestaSyncTabConnection = Connection
+MMIPrestaSyncTabSync = Synchronisation
+MMIPRESTASYNC_SEP_CONNECTION = PrestaShop connection
+MMIPRESTASYNC_SEP_SYNC = Synchronised objects
+MMIPRESTASYNC_SEP_SPEC = Specific
