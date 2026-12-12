@@ -2,6 +2,11 @@
 
 Toutes les évolutions notables, avec dates (ISO).
 
+## [Unreleased]
+
+### Corrigé
+- La table des statuts de commande PrestaShop `llx_ps_order_state` est créée à l'activation du module (`sql/llx_ps_order_state.sql`, `IF NOT EXISTS` : une table déjà remplie par la synchro n'est pas touchée). Sans elle, l'extrafield de commande `p_state` provoquait une erreur SQL sur chaque fiche commande d'une instance où la synchro n'avait jamais tourné (RM4094, trouvé par TestKit RM3857). Test : `scripts/test_ps_order_state.php`.
+
 ## [1.1.0] — 2026-10-29
 
 ### Modifié
