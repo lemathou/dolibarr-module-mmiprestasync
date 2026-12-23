@@ -124,3 +124,10 @@ ExtrafieldToolTip_p_fk_categorie = Ne pas confondre avec la catégorie par défa
 ASSIGN_COMMERCIAL = Assigner Commercial
 MMIPrestaSynchronize = ReSynchroniser Presta
 DEPOSIT = Acompte
+
+# Onglets de la page de configuration (RM4003)
+MMIPrestaSyncTabConnection = Connexion
+MMIPrestaSyncTabSync = Synchronisation
+MMIPRESTASYNC_SEP_CONNECTION = Connexion à PrestaShop
+MMIPRESTASYNC_SEP_SYNC = Objets synchronisés
+MMIPRESTASYNC_SEP_SPEC = Spécifique
