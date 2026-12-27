@@ -10,6 +10,7 @@ $arrayofparametertabs = array(
 
 // Parametres du module. Source unique pour le setup et l'activation.
 $arrayofparameters = array(
+	'MMI_PRESTASYNC_ADDRESS2'=>array('type'=>'yesno', 'enabled'=>1, 'default'=>1),
 	// Connexion
 	'MMIPRESTASYNC_SEP_CONNECTION'=>array('type'=>'separator', 'enabled'=>1, 'tab'=>'connection'),
 	'MMIPRESTASYNC_PS_URL'=>array('css'=>'minwidth500', 'enabled'=>1),
