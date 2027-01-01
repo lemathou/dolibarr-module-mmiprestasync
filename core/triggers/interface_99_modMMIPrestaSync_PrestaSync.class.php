@@ -225,6 +225,7 @@ class InterfacePrestaSync extends DolibarrTriggers
 				mmi_prestasync::ws_trigger('order', 'commande', 'delete', $object->id);
 				break;
 			
+			case 'LINEORDER_CREATE':
 			case 'LINEORDER_INSERT':
 			case 'LINEORDER_UPDATE':
 				mmi_prestasync::ws_trigger('order_detail', 'commandedet', 'osync', $object->id);
